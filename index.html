@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rescue Ops: Wildfire - Staff Recruitment</title>
+    
+    <!-- Fonts: Inter for a clean, UI interface look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        rescue: {
+                            DEFAULT: '#FF4500', // The requested Rescue Orange
+                            hover: '#CC3700',
+                            dim: 'rgba(255, 69, 0, 0.1)',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'tactical-grid': "radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)",
+                    },
+                    backgroundSize: {
+                        'tactical-grid': "20px 20px",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar for Webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF4500; 
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255, 69, 0, 0.3);
+        }
+
+        /* Fade transitions */
+        .fade-enter {
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .fade-enter-active {
+            opacity: 1;
+        }
+        .hidden-force {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-300 font-sans antialiased selection:bg-rescue selection:text-white">
+
+    <!-- LANGUAGE SELECTION OVERLAY -->
+    <div id="language-overlay" class="fixed inset-0 z-[100] bg-slate-950 flex flex-col items-center justify-center text-center p-6">
+        <div class="absolute inset-0 bg-tactical-grid opacity-30"></div>
+        <div class="relative z-10 max-w-lg w-full">
+            <i class="fa-solid fa-fire-extinguisher text-rescue text-6xl mb-8 animate-pulse"></i>
+            <h1 class="text-3xl font-bold text-white uppercase tracking-widest mb-2">Rescue Ops: Wildfire</h1>
+            <p class="text-slate-500 mb-12 font-mono text-sm">SELECT LANGUAGE // CHOISIR LA LANGUE</p>
+            
+            <div class="grid grid-cols-1 gap-4 w-full">
+                <button onclick="selectLanguage('en')" class="group relative bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-rescue text-white py-6 px-8 rounded transition-all duration-300">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xl font-bold uppercase tracking-wider">English</span>
+                        <i class="fa-solid fa-chevron-right text-slate-600 group-hover:text-rescue transition-colors"></i>
+                    </div>
+                </button>
+                
+                <button onclick="selectLanguage('fr')" class="group relative bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-rescue text-white py-6 px-8 rounded transition-all duration-300">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xl font-bold uppercase tracking-wider">Français</span>
+                        <i class="fa-solid fa-chevron-right text-slate-600 group-hover:text-rescue transition-colors"></i>
+                    </div>
+                </button>
+            </div>
+            <div class="mt-8 text-xs text-slate-600 font-mono">
+                System Status: Operational
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div id="main-interface" class="hidden-force opacity-0 transition-opacity duration-700">
+
+        <!-- ENGLISH CONTENT -->
+        <div id="content-en" class="hidden-force">
+            <!-- Navigation / Brand Bar -->
+            <nav class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+                <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-fire-extinguisher text-rescue text-2xl"></i>
+                        <span class="font-bold text-white tracking-wider uppercase text-lg">Rescue Ops: <span class="text-rescue">Wildfire</span></span>
+                    </div>
+                    <div class="hidden md:block text-xs font-mono text-slate-500 uppercase tracking-widest">
+                        System: Online // Version 2.4.0
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Hero Section -->
+            <header class="relative bg-slate-900 overflow-hidden border-b border-slate-800">
+                <div class="absolute inset-0 bg-tactical-grid opacity-50"></div>
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent via-slate-900/50 to-slate-950"></div>
+
+                <div class="relative max-w-5xl mx-auto px-6 py-24 text-center">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-900/20 border border-green-500/30 text-green-400 text-xs font-bold uppercase tracking-widest mb-8 shadow-[0_0_15px_rgba(74,222,128,0.1)]">
+                        <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        </span>
+                        Applications: Open
+                    </div>
+
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-white uppercase tracking-tight mb-6 glow-text">
+                        Staff <span class="text-rescue">Recruitment</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-slate-400 font-light max-w-3xl mx-auto mb-8">
+                        Professionalism. Integrity. Community First.
+                    </p>
+                    <p class="text-slate-500 max-w-2xl mx-auto border-l-2 border-rescue pl-4 text-left italic">
+                        "We are seeking disciplined, mature, and dedicated individuals to join the Trial Moderator program. This is not just a title; it is a commitment to the safety and enjoyment of our player base."
+                    </p>
+                </div>
+            </header>
+
+            <!-- The Mission / Philosophy -->
+            <section class="py-20 bg-slate-950">
+                <div class="max-w-4xl mx-auto px-6">
+                    <div class="bg-slate-900 border border-slate-800 rounded-lg p-8 md:p-12 relative overflow-hidden">
+                        <i class="fa-solid fa-users-viewfinder absolute -right-10 -top-10 text-9xl text-slate-800 opacity-20"></i>
+                        
+                        <h2 class="text-3xl font-bold text-white mb-6 uppercase flex items-center gap-3">
+                            <i class="fa-solid fa-scale-balanced text-rescue"></i> The Philosophy
+                        </h2>
+                        
+                        <div class="space-y-6 text-lg leading-relaxed">
+                            <p>
+                                At <span class="font-semibold text-white">Rescue Ops: Wildfire</span>, we adhere to a single core doctrine:
+                            </p>
+                            <blockquote class="bg-slate-950/50 border-l-4 border-rescue p-4 text-xl font-medium text-white shadow-inner">
+                                "Staff members are community helpers first, and rule enforcers second."
+                            </blockquote>
+                            <p class="text-slate-400">
+                                This position is one of trust and authority. We do not look for individuals who seek power or status. We look for those who de-escalate conflicts, guide new players, and maintain the immersive atmosphere of our simulation. Your badge is a tool for service, not a weapon.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Eligibility Criteria (Gatekeeper) -->
+            <section class="py-20 bg-slate-900 border-y border-slate-800 relative">
+                <div class="max-w-6xl mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white uppercase tracking-wide mb-4">Mandatory Eligibility</h2>
+                        <div class="h-1 w-24 bg-rescue mx-auto"></div>
+                        <p class="mt-4 text-slate-400">Review these criteria carefully. Failure to meet any point will result in immediate rejection.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Card 1 -->
+                        <div class="bg-slate-950 p-6 rounded border border-slate-800 hover:border-rescue transition-colors duration-300 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <i class="fa-solid fa-id-card text-2xl text-slate-500 group-hover:text-rescue transition-colors"></i>
+                                <i class="fa-solid fa-check text-green-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Age Requirement</h3>
+                            <p class="text-sm text-slate-400">Must be strictly <span class="text-white font-bold">18 years or older</span>. No exceptions due to legal liability and mature themes.</p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-slate-950 p-6 rounded border border-slate-800 hover:border-rescue transition-colors duration-300 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <i class="fa-brands fa-discord text-2xl text-slate-500 group-hover:text-rescue transition-colors"></i>
+                                <i class="fa-solid fa-check text-green-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Account Age</h3>
+                            <p class="text-sm text-slate-400">Your Discord account must be at least <span class="text-white font-bold">6 months old</span> to prevent alt-account abuse.</p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-slate-950 p-6 rounded border border-slate-800 hover:border-rescue transition-colors duration-300 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <i class="fa-solid fa-users text-2xl text-slate-500 group-hover:text-rescue transition-colors"></i>
+                                <i class="fa-solid fa-check text-green-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Community Tenure</h3>
+                            <p class="text-sm text-slate-400">Active membership in the Rescue Ops server for <span class="text-white font-bold">3+ months</span>. We need you to know the community.</p>
+                        </div>
+
+                        <!-- Card 4 (ENGLISH VERSION) -->
+                        <div class="bg-slate-950 p-6 rounded border border-slate-800 hover:border-rescue transition-colors duration-300 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <i class="fa-solid fa-language text-2xl text-slate-500 group-hover:text-rescue transition-colors"></i>
+                                <i class="fa-solid fa-check text-green-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Communication</h3>
+                            <p class="text-sm text-slate-400">Fluent written and spoken <span class="text-white font-bold">English</span> is required. French fluency is considered a bonus.</p>
+                        </div>
+
+                        <!-- Card 5 -->
+                        <div class="bg-slate-950 p-6 rounded border border-slate-800 hover:border-rescue transition-colors duration-300 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <i class="fa-solid fa-microphone-lines text-2xl text-slate-500 group-hover:text-rescue transition-colors"></i>
+                                <i class="fa-solid fa-check text-green-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Voice Interview</h3>
+                            <p class="text-sm text-slate-400">Willingness to undergo a 30-minute verbal interview via Discord Voice. A working microphone is mandatory.</p>
+                        </div>
+
+                        <!-- Card 6 -->
+                        <div class="bg-slate-950 p-6 rounded border border-slate-800 hover:border-rescue transition-colors duration-300 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <i class="fa-solid fa-gavel text-2xl text-slate-500 group-hover:text-rescue transition-colors"></i>
+                                <i class="fa-solid fa-check text-green-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Clean Record</h3>
+                            <p class="text-sm text-slate-400">No major infractions or bans within the last 6 months. We check all moderation logs.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recruitment Process Timeline -->
+            <section class="py-20 bg-slate-950">
+                <div class="max-w-5xl mx-auto px-6">
+                    <h2 class="text-3xl font-bold text-white uppercase text-center mb-16">The Recruitment Pipeline</h2>
+                    
+                    <div class="relative border-l-2 border-slate-800 ml-4 md:ml-0 md:pl-0 space-y-12">
+                        <!-- Phase 1 -->
+                        <div class="relative flex flex-col md:flex-row items-start md:items-center gap-6 group">
+                            <div class="absolute -left-[9px] md:left-1/2 md:-ml-[9px] w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-950 group-hover:bg-rescue transition-colors z-10"></div>
+                            <div class="md:w-1/2 md:pr-12 md:text-right ml-8 md:ml-0">
+                                <span class="text-rescue font-bold tracking-widest text-sm uppercase">Phase 01</span>
+                                <h3 class="text-2xl font-bold text-white">Written Application</h3>
+                                <p class="text-slate-400 mt-2">Submission of the Google Form. This assesses your ability to follow instructions, your motivation, and your situational judgment.</p>
+                            </div>
+                            <div class="hidden md:block md:w-1/2"></div>
+                        </div>
+
+                        <!-- Phase 2 -->
+                        <div class="relative flex flex-col md:flex-row items-start md:items-center gap-6 group">
+                            <div class="absolute -left-[9px] md:left-1/2 md:-ml-[9px] w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-950 group-hover:bg-rescue transition-colors z-10"></div>
+                            <div class="hidden md:block md:w-1/2"></div>
+                            <div class="md:w-1/2 md:pl-12 ml-8 md:ml-0">
+                                <span class="text-rescue font-bold tracking-widest text-sm uppercase">Phase 02</span>
+                                <h3 class="text-2xl font-bold text-white">Verbal Interview</h3>
+                                <p class="text-slate-400 mt-2">A 30-minute voice session with Staff Management. We evaluate your communication skills, mic quality, and personality fit.</p>
+                            </div>
+                        </div>
+
+                        <!-- Phase 3 -->
+                        <div class="relative flex flex-col md:flex-row items-start md:items-center gap-6 group">
+                            <div class="absolute -left-[9px] md:left-1/2 md:-ml-[9px] w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-950 group-hover:bg-rescue transition-colors z-10"></div>
+                            <div class="md:w-1/2 md:pr-12 md:text-right ml-8 md:ml-0">
+                                <span class="text-rescue font-bold tracking-widest text-sm uppercase">Phase 03</span>
+                                <h3 class="text-2xl font-bold text-white">Trial Phase</h3>
+                                <p class="text-slate-400 mt-2">Accepted candidates enter a <span class="text-white">14-Day Probationary Period</span>. You will have limited permissions and will be mentored by Senior Staff.</p>
+                            </div>
+                            <div class="hidden md:block md:w-1/2"></div>
+                        </div>
+
+                        <!-- Phase 4 -->
+                        <div class="relative flex flex-col md:flex-row items-start md:items-center gap-6 group">
+                            <div class="absolute -left-[9px] md:left-1/2 md:-ml-[9px] w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-950 group-hover:bg-rescue transition-colors z-10"></div>
+                            <div class="hidden md:block md:w-1/2"></div>
+                            <div class="md:w-1/2 md:pl-12 ml-8 md:ml-0">
+                                <span class="text-rescue font-bold tracking-widest text-sm uppercase">Phase 04</span>
+                                <h3 class="text-2xl font-bold text-white">Full Promotion</h3>
+                                <p class="text-slate-400 mt-2">Successful review by the Staff Manager results in promotion to <span class="text-white">Junior Moderator</span> and full team integration.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Call to Action -->
+            <section class="py-24 bg-slate-900 border-t border-slate-800 text-center">
+                <div class="max-w-3xl mx-auto px-6">
+                    <i class="fa-solid fa-clipboard-check text-6xl text-slate-700 mb-8"></i>
+                    <h2 class="text-4xl font-extrabold text-white uppercase mb-6">Ready to Serve?</h2>
+                    
+                    <div class="bg-red-900/20 border border-red-500/50 p-4 rounded mb-8 text-red-200 text-sm md:text-base">
+                        <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                        <strong>WARNING:</strong> By clicking below, you acknowledge that you meet all eligibility requirements listed above. False or misleading applications will result in an automatic rejection and potential blacklist.
+                    </div>
+
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfEK92vcMyfInR4f87cwwIQEVZ-6RK1WN3zqkfhUH4lSbhwrQ/viewform?usp=dialog" 
+                    target="_blank"
+                    class="inline-block bg-rescue hover:bg-[#CC3700] text-white font-bold text-lg px-10 py-5 rounded shadow-lg transform transition hover:-translate-y-1 hover:shadow-orange-500/20 uppercase tracking-wide">
+                        Open Application Form <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                    
+                    <p class="mt-6 text-sm text-slate-500">Form opens in a new window. Requires Google Login.</p>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="bg-slate-950 py-12 border-t border-slate-900 text-sm text-slate-600">
+                <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div class="text-center md:text-left">
+                        <p class="font-bold text-slate-500 mb-2 uppercase tracking-wider">Rescue Ops: Wildfire Community</p>
+                        <p>&copy; 2024. All rights reserved.</p>
+                    </div>
+                    
+                    <div class="max-w-md text-center md:text-right leading-relaxed">
+                        <p class="text-xs border-t md:border-t-0 md:border-l border-slate-800 pt-4 md:pt-0 md:pl-4">
+                            <strong class="text-slate-500">DISCLAIMER:</strong> The Volunteer Staff Team operates under the authority of the Community Manager. We do not officially represent Exkee Game Studio employees. This is a volunteer role with no monetary compensation.
+                        </p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <!-- FRENCH CONTENT -->
+        <div id="content-fr" class="hidden-force">
+            <!-- Navigation / Brand Bar -->
+            <nav class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+                <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-fire-extinguisher text-rescue text-2xl"></i>
+                        <span class="font-bold text-white tracking-wider uppercase text-lg">Rescue Ops: <span class="text-rescue">Wildfire</span></span>
+                    </div>
+                    <div class="hidden md:block text-xs font-mono text-slate-500 uppercase tracking-widest">
+                        Système : En Ligne // Version 2.4.0
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Hero Section -->
+            <header class="relative bg-slate-900 overflow-hidden border-b border-slate-800">
+                <div class="absolute inset-0 bg-tactical-grid opacity-50"></div>
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent via-slate-900/50 to-slate-950"></div>
+
+                <div class="relative max-w-5xl mx-auto px-6 py-24 text-center">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-900/20 border border-green-500/30 text-green-400 text-xs font-bold uppercase tracking-widest mb-8 shadow-[0_0_15px_rgba(74,222,128,0.1)]">
+                        <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        </span>
+                        Candidatures : Ouvertes
+                    </div>
+
+                    <h1 class="text-4xl md:text-7xl font-extrabold text-white uppercase tracking-tight mb-6 glow-text">
+                        Recrutement <span class="text-rescue">du Staff</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-slate-400 font-light max-w-3xl mx-auto mb-8">
+                        Professionnalisme. Intégrité. La Communauté d'abord.
+                    </p>
+                    <p class="text-slate-500 max-w-2xl mx-auto border-l-2 border-rescue pl-4 text-left italic">
+                        "Nous recherchons des personnes disciplinées, matures et dévouées pour rejoindre le programme de Modérateur à l'Essai. Ce n'est pas juste un titre ; c'est un engagement envers la sécurité et le plaisir de nos joueurs."
+                    </p>
+                </div>
+            </header>
+
+            <!-- The Mission / Philosophy -->
+            <section class="py-20 bg-slate-950">
+                <div class="max-w-4xl mx-auto px-6">
+                    <div class="bg-slate-900 border border-slate-800 rounded-lg p-8 md:p-12 relative overflow-hidden">
+                        <i class="fa-solid fa-users-viewfinder absolute -right-10 -top-10 text-9xl text-slate-800 opacity-20"></i>
+                        
+                        <h2 class="text-3xl font-bold text-white mb-6 uppercase flex items-center gap-3">
+                            <i class="fa-solid fa-scale-balanced text-rescue"></i> La Philosophie
+                        </h2>
+                        
+                        <div class="space-y-6 text-lg leading-relaxed">
+                            <p>
+                                Chez <span class="font-semibold text-white">Rescue Ops: Wildfire</span>, nous adhérons à une doctrine centrale :
+                            </p>
+                            <blockquote class="bg-slate-950/50 border-l-4 border-rescue p-4 text-xl font-medium text-white shadow-inner">
+                                "Les membres du staff sont d'abord des aides à la communauté, et ensuite des exécutants du règlement."
+                            </blockquote>
+                            <p class="text-slate-400">
+                                Ce poste est une position de confiance et d'autorité. Nous ne cherchons pas des individus en quête de pouvoir ou de statut. Nous cherchons ceux qui désamorcent les conflits, guident les nouveaux joueurs et maintiennent l'atmosphère immersive de notre simulation. Votre badge est un outil de service, pas une arme.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Eligibility Criteria (Gatekeeper) -->
+            <section class="py-20 bg-slate-900 border-y border-slate-800 relative">
+                <div class="max-w-6xl mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white uppercase tracking-wide mb-4">Critères d'Éligibilité</h2>
+                        <div class="h-1 w-24 bg-rescue mx-auto"></div>
+                        <p class="mt-4 text-slate-400">Examinez ces critères attentivement. Tout manquement entraînera un rejet immédiat.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Card 1 -->
+                        <div class="bg-slate-950 p-6 rounded border border-slate-800 hover:border-rescue transition-colors duration-300 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <i class="fa-solid fa-id-card text-2xl text-slate-500 group-hover:text-rescue transition-colors"></i>
+                                <i class="fa-solid fa-check text-green-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Condition d'Âge</h3>
+                            <p class="text-sm text-slate-400">Doit avoir strictement <span class="text-white font-bold">18 ans ou plus</span>. Aucune exception en raison de la responsabilité légale et des thèmes matures.</p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-slate-950 p-6 rounded border border-slate-800 hover:border-rescue transition-colors duration-300 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <i class="fa-brands fa-discord text-2xl text-slate-500 group-hover:text-rescue transition-colors"></i>
+                                <i class="fa-solid fa-check text-green-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Âge du Compte</h3>
+                            <p class="text-sm text-slate-400">Votre compte Discord doit avoir au moins <span class="text-white font-bold">6 mois</span> pour éviter les abus de doubles comptes.</p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-slate-950 p-6 rounded border border-slate-800 hover:border-rescue transition-colors duration-300 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <i class="fa-solid fa-users text-2xl text-slate-500 group-hover:text-rescue transition-colors"></i>
+                                <i class="fa-solid fa-check text-green-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Ancienneté</h3>
+                            <p class="text-sm text-slate-400">Membre actif du serveur Rescue Ops depuis <span class="text-white font-bold">3+ mois</span>. Nous avons besoin que vous connaissiez la communauté.</p>
+                        </div>
+
+                        <!-- Card 4 (FRENCH VERSION - REWRITTEN AS REQUESTED) -->
+                        <div class="bg-slate-950 p-6 rounded border border-slate-800 hover:border-rescue transition-colors duration-300 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <i class="fa-solid fa-language text-2xl text-slate-500 group-hover:text-rescue transition-colors"></i>
+                                <i class="fa-solid fa-check text-green-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Communication</h3>
+                            <p class="text-sm text-slate-400">Une maîtrise courante du <span class="text-white font-bold">français</span> (écrit et oral) est requise. La maîtrise de l'anglais est un atout.</p>
+                        </div>
+
+                        <!-- Card 5 -->
+                        <div class="bg-slate-950 p-6 rounded border border-slate-800 hover:border-rescue transition-colors duration-300 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <i class="fa-solid fa-microphone-lines text-2xl text-slate-500 group-hover:text-rescue transition-colors"></i>
+                                <i class="fa-solid fa-check text-green-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Entretien Vocal</h3>
+                            <p class="text-sm text-slate-400">Volonté de passer un entretien verbal de 30 minutes via Discord. Un microphone fonctionnel est obligatoire.</p>
+                        </div>
+
+                        <!-- Card 6 -->
+                        <div class="bg-slate-950 p-6 rounded border border-slate-800 hover:border-rescue transition-colors duration-300 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <i class="fa-solid fa-gavel text-2xl text-slate-500 group-hover:text-rescue transition-colors"></i>
+                                <i class="fa-solid fa-check text-green-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Casier Vierge</h3>
+                            <p class="text-sm text-slate-400">Aucune infraction majeure ou bannissement au cours des 6 derniers mois. Nous vérifions tous les journaux de modération.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recruitment Process Timeline -->
+            <section class="py-20 bg-slate-950">
+                <div class="max-w-5xl mx-auto px-6">
+                    <h2 class="text-3xl font-bold text-white uppercase text-center mb-16">Le Processus de Recrutement</h2>
+                    
+                    <div class="relative border-l-2 border-slate-800 ml-4 md:ml-0 md:pl-0 space-y-12">
+                        <!-- Phase 1 -->
+                        <div class="relative flex flex-col md:flex-row items-start md:items-center gap-6 group">
+                            <div class="absolute -left-[9px] md:left-1/2 md:-ml-[9px] w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-950 group-hover:bg-rescue transition-colors z-10"></div>
+                            <div class="md:w-1/2 md:pr-12 md:text-right ml-8 md:ml-0">
+                                <span class="text-rescue font-bold tracking-widest text-sm uppercase">Phase 01</span>
+                                <h3 class="text-2xl font-bold text-white">Candidature Écrite</h3>
+                                <p class="text-slate-400 mt-2">Soumission du formulaire Google. Cela évalue votre capacité à suivre des instructions, votre motivation et votre jugement situationnel.</p>
+                            </div>
+                            <div class="hidden md:block md:w-1/2"></div>
+                        </div>
+
+                        <!-- Phase 2 -->
+                        <div class="relative flex flex-col md:flex-row items-start md:items-center gap-6 group">
+                            <div class="absolute -left-[9px] md:left-1/2 md:-ml-[9px] w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-950 group-hover:bg-rescue transition-colors z-10"></div>
+                            <div class="hidden md:block md:w-1/2"></div>
+                            <div class="md:w-1/2 md:pl-12 ml-8 md:ml-0">
+                                <span class="text-rescue font-bold tracking-widest text-sm uppercase">Phase 02</span>
+                                <h3 class="text-2xl font-bold text-white">Entretien Oral</h3>
+                                <p class="text-slate-400 mt-2">Une session vocale de 30 minutes avec la gestion du staff. Nous évaluons vos compétences en communication, la qualité de votre micro et votre personnalité.</p>
+                            </div>
+                        </div>
+
+                        <!-- Phase 3 -->
+                        <div class="relative flex flex-col md:flex-row items-start md:items-center gap-6 group">
+                            <div class="absolute -left-[9px] md:left-1/2 md:-ml-[9px] w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-950 group-hover:bg-rescue transition-colors z-10"></div>
+                            <div class="md:w-1/2 md:pr-12 md:text-right ml-8 md:ml-0">
+                                <span class="text-rescue font-bold tracking-widest text-sm uppercase">Phase 03</span>
+                                <h3 class="text-2xl font-bold text-white">Période d'Essai</h3>
+                                <p class="text-slate-400 mt-2">Les candidats acceptés entrent dans une <span class="text-white">Période Probatoire de 14 Jours</span>. Vous aurez des permissions limitées et serez encadré par le Staff Senior.</p>
+                            </div>
+                            <div class="hidden md:block md:w-1/2"></div>
+                        </div>
+
+                        <!-- Phase 4 -->
+                        <div class="relative flex flex-col md:flex-row items-start md:items-center gap-6 group">
+                            <div class="absolute -left-[9px] md:left-1/2 md:-ml-[9px] w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-950 group-hover:bg-rescue transition-colors z-10"></div>
+                            <div class="hidden md:block md:w-1/2"></div>
+                            <div class="md:w-1/2 md:pl-12 ml-8 md:ml-0">
+                                <span class="text-rescue font-bold tracking-widest text-sm uppercase">Phase 04</span>
+                                <h3 class="text-2xl font-bold text-white">Promotion Complète</h3>
+                                <p class="text-slate-400 mt-2">Un examen réussi par le Responsable du Staff entraîne une promotion au rang de <span class="text-white">Modérateur Junior</span> et une intégration complète.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Call to Action -->
+            <section class="py-24 bg-slate-900 border-t border-slate-800 text-center">
+                <div class="max-w-3xl mx-auto px-6">
+                    <i class="fa-solid fa-clipboard-check text-6xl text-slate-700 mb-8"></i>
+                    <h2 class="text-4xl font-extrabold text-white uppercase mb-6">Prêt à Servir ?</h2>
+                    
+                    <div class="bg-red-900/20 border border-red-500/50 p-4 rounded mb-8 text-red-200 text-sm md:text-base">
+                        <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                        <strong>AVERTISSEMENT :</strong> En cliquant ci-dessous, vous reconnaissez remplir tous les critères d'éligibilité énumérés ci-dessus. Les candidatures fausses ou trompeuses entraîneront un rejet automatique et une potentielle liste noire.
+                    </div>
+
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfEK92vcMyfInR4f87cwwIQEVZ-6RK1WN3zqkfhUH4lSbhwrQ/viewform?usp=dialog" 
+                    target="_blank"
+                    class="inline-block bg-rescue hover:bg-[#CC3700] text-white font-bold text-lg px-10 py-5 rounded shadow-lg transform transition hover:-translate-y-1 hover:shadow-orange-500/20 uppercase tracking-wide">
+                        Ouvrir le Formulaire <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                    
+                    <p class="mt-6 text-sm text-slate-500">Le formulaire s'ouvre dans une nouvelle fenêtre. Connexion Google requise.</p>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="bg-slate-950 py-12 border-t border-slate-900 text-sm text-slate-600">
+                <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div class="text-center md:text-left">
+                        <p class="font-bold text-slate-500 mb-2 uppercase tracking-wider">Rescue Ops: Wildfire Community</p>
+                        <p>&copy; 2024. Tous droits réservés.</p>
+                    </div>
+                    
+                    <div class="max-w-md text-center md:text-right leading-relaxed">
+                        <p class="text-xs border-t md:border-t-0 md:border-l border-slate-800 pt-4 md:pt-0 md:pl-4">
+                            <strong class="text-slate-500">CLAUSE DE NON-RESPONSABILITÉ :</strong> L'équipe bénévole du staff opère sous l'autorité du Community Manager. Nous ne représentons pas officiellement les employés d'Exkee Game Studio. Il s'agit d'un rôle bénévole sans compensation monétaire.
+                        </p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+    </div>
+
+    <!-- Logic for Language Switching -->
+    <script>
+        function selectLanguage(lang) {
+            const overlay = document.getElementById('language-overlay');
+            const mainInterface = document.getElementById('main-interface');
+            const contentEn = document.getElementById('content-en');
+            const contentFr = document.getElementById('content-fr');
+
+            // 1. Fade out overlay
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                
+                // 2. Prepare Main Interface
+                mainInterface.classList.remove('hidden-force');
+                
+                // 3. Show selected content
+                if(lang === 'en') {
+                    contentEn.classList.remove('hidden-force');
+                } else {
+                    contentFr.classList.remove('hidden-force');
+                }
+
+                // 4. Fade in Main Interface
+                // Small delay to allow DOM to render block before opacity transition
+                requestAnimationFrame(() => {
+                    mainInterface.style.opacity = '1';
+                });
+
+            }, 500); // Wait for overlay fade out
+        }
+    </script>
+</body>
+</html>
